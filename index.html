@@ -1,0 +1,841 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>职宝AI — 大学生职业规划与面试助手平台</title>
+<meta name="description" content="职宝AI：浙江工商大学大学生创新创业训练计划项目，基于人工智能的大学生职业规划与面试助手平台，打破求职信息差。">
+<style>
+:root{
+  --navy:#17144a; --indigo:#2b2370; --violet:#5b4bd6; --accent:#8f7bff;
+  --cyan:#4cc9f0; --bg:#f7f7fc; --card:#ffffff; --ink:#1d1d33;
+  --muted:#6b6b85; --line:#e8e8f2; --grad:linear-gradient(90deg,#8f7bff,#4cc9f0);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+  color:var(--ink); background:var(--bg); line-height:1.65;
+  -webkit-font-smoothing:antialiased;
+}
+a{color:inherit;text-decoration:none}
+img{max-width:100%}
+section{scroll-margin-top:72px}
+
+/* ---------- header ---------- */
+header{
+  position:sticky; top:0; z-index:50;
+  background:rgba(255,255,255,.85); backdrop-filter:blur(12px);
+  border-bottom:1px solid var(--line);
+}
+.nav{max-width:1080px;margin:0 auto;padding:12px 20px;display:flex;align-items:center;gap:16px}
+.brand{display:flex;align-items:center;gap:8px;font-weight:800;font-size:19px;color:var(--navy)}
+.brand .logo{
+  width:34px;height:34px;border-radius:10px;background:linear-gradient(135deg,#5b4bd6,#4cc9f0);
+  display:flex;align-items:center;justify-content:center;color:#fff;font-size:17px;flex:none;
+}
+.nav-links{display:none;gap:22px;margin-left:auto;font-size:15px;color:var(--muted)}
+.nav-links a:hover{color:var(--violet)}
+.nav-cta{
+  margin-left:auto;background:var(--grad);color:#fff;border:none;cursor:pointer;
+  padding:8px 16px;border-radius:999px;font-size:14px;font-weight:600;
+}
+@media(min-width:820px){ .nav-links{display:flex} .nav-cta{margin-left:0} }
+
+/* ---------- hero ---------- */
+.hero{
+  background:linear-gradient(160deg,#17144a 0%,#2b2370 45%,#5b4bd6 100%);
+  color:#fff; position:relative; overflow:hidden; text-align:center;
+  padding:72px 20px 88px;
+}
+.hero::before,.hero::after{
+  content:""; position:absolute; border-radius:50%; filter:blur(60px); opacity:.55; pointer-events:none;
+}
+.hero::before{width:340px;height:340px;background:#7c6cf0;top:-120px;right:-80px}
+.hero::after{width:300px;height:300px;background:#3ec7e8;bottom:-140px;left:-60px}
+.hero-inner{position:relative;max-width:760px;margin:0 auto}
+.hero .badge{
+  display:inline-block;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.25);
+  padding:6px 14px;border-radius:999px;font-size:13px;margin-bottom:22px;
+}
+.hero h1{font-size:clamp(44px,9vw,72px);font-weight:900;letter-spacing:1px;line-height:1.15}
+.hero h1 .grad{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero .sub{margin-top:14px;font-size:clamp(16px,4vw,20px);color:rgba(255,255,255,.88)}
+.hero .tagline{margin-top:8px;font-size:14px;color:rgba(255,255,255,.66)}
+.hero-actions{margin-top:30px;display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+.btn{
+  display:inline-block;padding:12px 26px;border-radius:999px;font-size:15px;font-weight:700;
+  cursor:pointer;border:none;transition:transform .15s, box-shadow .15s;
+}
+.btn:active{transform:scale(.97)}
+.btn-primary{background:var(--grad);color:#fff;box-shadow:0 8px 24px rgba(143,123,255,.4)}
+.btn-ghost{background:rgba(255,255,255,.12);color:#fff;border:1px solid rgba(255,255,255,.35)}
+.hero-stats{
+  margin-top:48px;display:grid;grid-template-columns:repeat(2,1fr);gap:14px;
+  max-width:640px;margin-left:auto;margin-right:auto;
+}
+@media(min-width:720px){ .hero-stats{grid-template-columns:repeat(4,1fr)} }
+.stat{
+  background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.18);
+  border-radius:16px;padding:16px 8px;
+}
+.stat b{display:block;font-size:clamp(20px,4vw,27px);font-weight:900}
+.stat b em{font-style:normal;font-size:.6em;font-weight:700;margin-left:2px}
+.stat span{font-size:12px;color:rgba(255,255,255,.72)}
+
+/* ---------- generic section ---------- */
+.wrap{max-width:1080px;margin:0 auto;padding:64px 20px}
+.kicker{
+  display:inline-block;background:#efeaff;color:var(--violet);
+  font-size:13px;font-weight:700;padding:4px 12px;border-radius:999px;margin-bottom:12px;
+}
+h2{font-size:clamp(24px,5vw,34px);font-weight:900;color:var(--navy);line-height:1.3}
+.lead{margin-top:10px;color:var(--muted);font-size:15px;max-width:640px}
+
+/* ---------- pain ---------- */
+.grid{display:grid;gap:14px;margin-top:36px;grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
+.pain-card{
+  background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px;
+  box-shadow:0 8px 24px rgba(23,20,74,.05);
+}
+.pain-card .icon{
+  width:42px;height:42px;border-radius:12px;display:flex;align-items:center;justify-content:center;
+  font-size:20px;margin-bottom:12px;background:#efeaff;
+}
+.pain-card h3{font-size:16px;margin-bottom:6px}
+.pain-card p{font-size:13.5px;color:var(--muted)}
+
+/* ---------- product ---------- */
+.feature{display:flex;flex-direction:column;gap:28px;margin-top:44px}
+@media(min-width:860px){
+  .feature{flex-direction:row;align-items:center;gap:56px}
+  .feature.flip{flex-direction:row-reverse}
+}
+.feature .text{flex:1;min-width:0}
+.feature h3{font-size:clamp(20px,4vw,26px);font-weight:900;color:var(--navy)}
+.feature h3 .tag{
+  font-size:12px;font-weight:700;color:#fff;background:var(--grad);
+  padding:3px 10px;border-radius:999px;vertical-align:middle;margin-left:8px;
+}
+.feature ul{margin-top:16px;list-style:none}
+.feature li{
+  position:relative;padding-left:26px;margin-bottom:10px;font-size:15px;color:var(--ink);
+}
+.feature li::before{
+  content:"";position:absolute;left:0;top:8px;width:16px;height:16px;border-radius:50%;
+  background:linear-gradient(135deg,#8f7bff,#4cc9f0);opacity:.9;
+}
+.feature li::after{
+  content:"✓";position:absolute;left:4px;top:1px;font-size:11px;color:#fff;font-weight:900;
+}
+/* phone mockup */
+.phone-wrap{flex:none;display:flex;justify-content:center}
+.phone{
+  width:262px;background:#14143c;border-radius:38px;padding:10px;
+  box-shadow:0 24px 60px rgba(23,20,74,.35);
+}
+.phone-screen{
+  background:#fbfbff;border-radius:29px;overflow:hidden;height:480px;
+  display:flex;flex-direction:column;position:relative;
+}
+.phone-bar{
+  padding:10px 16px 8px;font-size:12px;font-weight:800;color:var(--violet);
+  border-bottom:1px solid var(--line);background:#fff;display:flex;justify-content:space-between;align-items:center;
+}
+.phone-body{padding:14px;display:flex;flex-direction:column;gap:10px;font-size:12.5px;flex:1;overflow:hidden}
+.chip-row{display:flex;flex-wrap:wrap;gap:6px}
+.chip{
+  background:#fff;border:1px solid var(--line);border-radius:999px;padding:4px 10px;
+  font-size:11px;color:var(--muted);
+}
+.chip.on{background:#efeaff;border-color:#cfc4ff;color:var(--violet);font-weight:700}
+.bubble{max-width:88%;padding:8px 12px;border-radius:14px;line-height:1.5}
+.bubble.ai{background:#f0edff;border-bottom-left-radius:4px;align-self:flex-start}
+.bubble.me{background:linear-gradient(135deg,#5b4bd6,#7c6cf0);color:#fff;border-bottom-right-radius:4px;align-self:flex-end}
+.path-card{
+  background:#fff;border:1px solid var(--line);border-radius:14px;padding:10px 12px;
+  box-shadow:0 4px 14px rgba(23,20,74,.06);
+}
+.path-card b{font-size:12.5px;color:var(--navy)}
+.path-card .match{
+  float:right;font-size:11px;font-weight:800;color:var(--violet);
+  background:#efeaff;padding:1px 8px;border-radius:999px;
+}
+.path-card p{font-size:11px;color:var(--muted);margin-top:3px}
+.score-chip{
+  align-self:center;background:linear-gradient(135deg,#5b4bd6,#4cc9f0);color:#fff;
+  border-radius:14px;padding:8px 16px;font-size:12px;font-weight:800;margin-top:auto;
+}
+
+/* ---------- demo ---------- */
+#demo{background:linear-gradient(180deg,#17144a,#2b2370);color:#fff}
+#demo .kicker{background:rgba(255,255,255,.14);color:#cfe8ff}
+#demo h2{color:#fff}
+#demo .lead{color:rgba(255,255,255,.7)}
+.demo-box{
+  max-width:760px;margin:36px auto 0;background:#fff;border-radius:24px;color:var(--ink);
+  box-shadow:0 30px 80px rgba(0,0,0,.35);overflow:hidden;
+}
+.role-pick{padding:22px}
+.role-pick h3{font-size:16px;margin-bottom:12px}
+.role-chips{display:flex;flex-wrap:wrap;gap:10px}
+.role-chip{
+  flex:1 1 30%;min-width:130px;text-align:center;background:#f6f5ff;border:2px solid var(--line);
+  border-radius:14px;padding:12px 8px;cursor:pointer;font-size:14px;font-weight:700;color:var(--muted);
+  transition:all .15s;
+}
+.role-chip:hover{border-color:#cfc4ff}
+.role-chip.on{border-color:var(--violet);color:var(--violet);background:#efeaff}
+.role-chip small{display:block;font-weight:500;font-size:11px;color:var(--muted);margin-top:2px}
+.chat-area{display:none;flex-direction:column;height:520px;background:#fbfbff}
+.chat-head{
+  padding:12px 16px;background:#fff;border-bottom:1px solid var(--line);
+  display:flex;align-items:center;gap:10px;font-size:14px;font-weight:800;
+}
+.chat-head .avatar{
+  width:30px;height:30px;border-radius:50%;background:linear-gradient(135deg,#5b4bd6,#4cc9f0);
+  display:flex;align-items:center;justify-content:center;color:#fff;font-size:13px;flex:none;
+}
+.chat-head .sub{font-size:11px;font-weight:500;color:var(--muted)}
+.chat-msgs{flex:1;overflow-y:auto;padding:16px;display:flex;flex-direction:column;gap:10px}
+.chat-msgs .bubble{font-size:14px}
+.typing{display:inline-flex;gap:4px;align-items:center}
+.typing i{width:6px;height:6px;border-radius:50%;background:#b9aefb;animation:blink 1s infinite}
+.typing i:nth-child(2){animation-delay:.2s}
+.typing i:nth-child(3){animation-delay:.4s}
+@keyframes blink{0%,60%,100%{opacity:.3}30%{opacity:1}}
+.chat-input{
+  border-top:1px solid var(--line);background:#fff;padding:10px 12px;display:flex;gap:8px;
+}
+.chat-input textarea{
+  flex:1;border:1px solid var(--line);border-radius:12px;padding:10px 12px;font-size:14px;
+  resize:none;height:44px;font-family:inherit;outline:none;
+}
+.chat-input textarea:focus{border-color:var(--violet)}
+.chat-input button{
+  background:var(--grad);color:#fff;border:none;border-radius:12px;padding:0 18px;
+  font-weight:800;font-size:14px;cursor:pointer;
+}
+.chat-input button:disabled{opacity:.4;cursor:not-allowed}
+.demo-hint{
+  padding:8px 16px 12px;font-size:12px;color:var(--muted);background:#fbfbff;
+}
+.report-area{display:none;padding:22px}
+.report-area h3{font-size:18px;margin-bottom:4px}
+.report-note{font-size:12.5px;color:var(--muted);margin-bottom:16px}
+.metric{margin-bottom:14px}
+.metric .mhead{display:flex;justify-content:space-between;font-size:13px;font-weight:700;margin-bottom:6px}
+.mbar{height:10px;border-radius:999px;background:#f0efff;overflow:hidden}
+.mfill{height:100%;border-radius:999px;background:var(--grad);width:0;transition:width .8s ease}
+.suggest{
+  background:#f6f5ff;border:1px solid #e2dcff;border-radius:14px;padding:14px 16px;
+  font-size:13.5px;margin-top:6px;
+}
+.suggest b{color:var(--violet)}
+.suggest li{margin-left:18px;margin-bottom:4px}
+.demo-actions{display:flex;gap:10px;margin-top:18px;flex-wrap:wrap}
+.demo-disclaimer{
+  max-width:760px;margin:14px auto 0;font-size:12px;color:rgba(255,255,255,.55);text-align:center;
+}
+
+/* ---------- business ---------- */
+.price-grid{display:grid;gap:14px;margin-top:36px;grid-template-columns:repeat(auto-fit,minmax(230px,1fr))}
+.price-card{
+  background:var(--card);border:1px solid var(--line);border-radius:18px;padding:24px;
+  position:relative;box-shadow:0 8px 24px rgba(23,20,74,.05);
+}
+.price-card.hot{border:2px solid var(--violet);box-shadow:0 14px 34px rgba(91,75,214,.18)}
+.price-card .hot-tag{
+  position:absolute;top:-11px;left:50%;transform:translateX(-50%);
+  background:var(--grad);color:#fff;font-size:11px;font-weight:800;
+  padding:3px 12px;border-radius:999px;
+}
+.price-card h3{font-size:16px}
+.price-card .price{margin:10px 0 4px;font-size:30px;font-weight:900;color:var(--navy)}
+.price-card .price small{font-size:13px;color:var(--muted);font-weight:500}
+.price-card p{font-size:13px;color:var(--muted);min-height:38px}
+.price-card ul{margin-top:10px;list-style:none;font-size:13.5px}
+.price-card li{padding:4px 0 4px 22px;position:relative}
+.price-card li::before{content:"✓";position:absolute;left:0;color:var(--violet);font-weight:900}
+.biz-note{
+  margin-top:18px;background:#f0edff;border-radius:14px;padding:14px 18px;
+  font-size:13.5px;color:#4a4188;
+}
+
+/* ---------- research ---------- */
+.research-stats{display:grid;gap:14px;margin-top:36px;grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}
+.r-card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px}
+.r-card b{font-size:26px;font-weight:900;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.r-card p{font-size:13.5px;color:var(--muted);margin-top:6px}
+.r-card .src{font-size:11px;color:#a9a9c2;margin-top:6px}
+.table-scroll{overflow-x:auto;margin-top:28px;border:1px solid var(--line);border-radius:16px;background:#fff}
+table{border-collapse:collapse;width:100%;min-width:640px;font-size:13.5px}
+th,td{padding:12px 14px;text-align:left;border-bottom:1px solid var(--line)}
+th{background:#f6f5ff;font-size:12.5px;color:var(--violet);white-space:nowrap}
+tr:last-child td{border-bottom:none}
+tr.zhibao td{background:#f4f1ff;font-weight:700;color:var(--navy)}
+.pos-list{margin-top:22px;display:grid;gap:12px}
+.pos-list li{
+  list-style:none;background:var(--card);border:1px solid var(--line);border-radius:14px;
+  padding:14px 18px;font-size:14.5px;display:flex;gap:12px;align-items:flex-start;
+}
+.pos-list .n{
+  flex:none;width:24px;height:24px;border-radius:50%;background:var(--grad);color:#fff;
+  font-size:12px;font-weight:900;display:flex;align-items:center;justify-content:center;margin-top:2px;
+}
+
+/* ---------- team ---------- */
+.team-grid{display:grid;gap:14px;margin-top:36px;grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}
+.member{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px;text-align:center}
+.member .avatar{
+  width:56px;height:56px;border-radius:50%;margin:0 auto 12px;color:#fff;
+  font-size:22px;font-weight:900;display:flex;align-items:center;justify-content:center;
+}
+.member h3{font-size:16px}
+.member .college{font-size:12px;color:var(--muted);margin-top:2px}
+.member .role{
+  display:inline-block;margin-top:8px;font-size:11.5px;font-weight:700;color:var(--violet);
+  background:#efeaff;padding:3px 10px;border-radius:999px;
+}
+.teachers{margin-top:14px;display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
+.teacher{
+  background:#fff;border:1px dashed #cfc4ff;border-radius:18px;padding:20px 22px;
+  display:flex;gap:14px;align-items:center;
+}
+.teacher .avatar{width:46px;height:46px;border-radius:14px;background:#f0edff;color:var(--violet);font-weight:900;font-size:18px;display:flex;align-items:center;justify-content:center;flex:none}
+.teacher h3{font-size:15px}
+.teacher p{font-size:12.5px;color:var(--muted)}
+
+/* ---------- timeline ---------- */
+.tl{margin-top:40px;position:relative;padding-left:26px}
+.tl::before{content:"";position:absolute;left:8px;top:6px;bottom:6px;width:2px;background:linear-gradient(180deg,#8f7bff,#4cc9f0);border-radius:2px}
+.tl-item{position:relative;padding-bottom:26px}
+.tl-item:last-child{padding-bottom:0}
+.tl-item::before{
+  content:"";position:absolute;left:-24px;top:5px;width:14px;height:14px;border-radius:50%;
+  background:#fff;border:3px solid var(--violet);
+}
+.tl-item.now::before{background:var(--cyan);box-shadow:0 0 0 5px rgba(76,201,240,.25)}
+.tl-item .phase{
+  display:inline-block;background:#efeaff;color:var(--violet);font-size:11.5px;font-weight:800;
+  padding:2px 10px;border-radius:999px;margin-bottom:6px;
+}
+.tl-item.now .phase{background:linear-gradient(90deg,#5b4bd6,#4cc9f0);color:#fff}
+.tl-item .when{font-size:13px;color:var(--muted);margin-left:8px}
+.tl-item h3{font-size:16.5px;font-weight:800;margin-bottom:4px}
+.tl-item p{font-size:13.5px;color:var(--muted);max-width:560px}
+
+/* ---------- footer ---------- */
+footer{background:#14143c;color:rgba(255,255,255,.75);padding:44px 20px 30px;text-align:center}
+footer .vision{
+  font-size:15px;font-weight:700;color:#fff;margin-bottom:12px;
+  background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent;
+}
+footer p{font-size:12.5px;margin-top:6px}
+footer .org{font-size:12px;color:rgba(255,255,255,.5);margin-top:14px}
+
+/* ---------- reveal ---------- */
+.reveal{opacity:0;transform:translateY(18px);transition:opacity .6s ease,transform .6s ease}
+.reveal.visible{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){ .reveal{opacity:1;transform:none;transition:none} }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="nav">
+    <a class="brand" href="#top"><span class="logo">职</span>职宝AI</a>
+    <nav class="nav-links">
+      <a href="#product">产品</a>
+      <a href="#demo">体验Demo</a>
+      <a href="#research">调研</a>
+      <a href="#team">团队</a>
+    </nav>
+    <button class="nav-cta" onclick="document.getElementById('demo').scrollIntoView()">体验Demo</button>
+  </div>
+</header>
+
+<!-- ============ Hero ============ -->
+<section class="hero" id="top">
+  <div class="hero-inner">
+    <div class="badge">浙江工商大学 · 大学生创新创业训练计划项目（创业训练类）</div>
+    <h1>职宝<span class="grad">AI</span></h1>
+    <p class="sub">基于人工智能的大学生职业规划与面试助手平台</p>
+    <p class="tagline">打破求职信息差：从「想清楚做什么」到「练好怎么说」</p>
+    <div class="hero-actions">
+      <button class="btn btn-primary" onclick="document.getElementById('demo').scrollIntoView()">体验 AI 模拟面试 ↓</button>
+      <a class="btn btn-ghost" href="#research">看看我们的调研 →</a>
+    </div>
+    <div class="hero-stats">
+      <div class="stat"><b>1222<em>万</em></b><span>2025 届高校毕业生规模</span></div>
+      <div class="stat"><b>85<em>%</em></b><span>大企业已采用 AI 面试</span></div>
+      <div class="stat"><b>2<em>大</em></b><span>核心功能一体化</span></div>
+      <div class="stat"><b>0<em>元</em></b><span>基础功能免费使用</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 痛点 ============ -->
+<section>
+  <div class="wrap">
+    <span class="kicker">我们的出发点</span>
+    <h2>求职的路上，这些问题你遇到过吗？</h2>
+    <p class="lead">千万级毕业生同场竞争，但「信息差」让很多同学输在起点：不是能力不够，而是不知道该往哪走、该怎么准备。</p>
+    <div class="grid">
+      <div class="pain-card reveal"><div class="icon">🧭</div><h3>方向迷茫</h3><p>专业≠职业，不知道适合什么工作，职业规划服务又贵又远。</p></div>
+      <div class="pain-card reveal"><div class="icon">🌊</div><h3>信息爆炸</h3><p>岗位信息太多太杂，真假难辨，找不到和自己匹配的那一个。</p></div>
+      <div class="pain-card reveal"><div class="icon">🎤</div><h3>面试没底</h3><p>企业面试官已是 AI，多数同学却从没练过一次模拟面试。</p></div>
+      <div class="pain-card reveal"><div class="icon">💰</div><h3>辅导昂贵</h3><p>线下求职辅导动辄上千元，普通学生消费不起。</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 产品 ============ -->
+<section id="product" style="background:#fff;border-top:1px solid var(--line);border-bottom:1px solid var(--line)">
+  <div class="wrap">
+    <span class="kicker">产品能力</span>
+    <h2>两个核心能力，一条完整求职路径</h2>
+    <p class="lead">不做大而全，只做学生真正用得上的两件事。微信小程序为载体，无需下载 App。</p>
+
+    <div class="feature">
+      <div class="text reveal">
+        <h3>AI 职业规划<span class="tag">核心功能一</span></h3>
+        <ul>
+          <li>输入学历、专业、技能、兴趣偏好，AI 生成 3-5 条适配的职业发展路径</li>
+          <li>基于真实职业数据与行业岗位需求动态更新，不靠拍脑袋</li>
+          <li>每条路径配套能力差距分析与行动建议，规划可落地</li>
+        </ul>
+      </div>
+      <div class="phone-wrap reveal">
+        <div class="phone">
+          <div class="phone-screen">
+            <div class="phone-bar"><span>职宝AI · 职业规划</span><span>⚡AI</span></div>
+            <div class="phone-body">
+              <div class="chip-row">
+                <span class="chip on">工商管理</span><span class="chip on">数据分析</span>
+                <span class="chip on">新媒体</span><span class="chip">+ 兴趣</span>
+              </div>
+              <div class="bubble ai">为你匹配到 3 条高适配路径 👇</div>
+              <div class="path-card"><b>用户运营 / 增长运营</b><span class="match">92% 匹配</span><p>发挥你的数据分析+活动策划能力，互联网公司核心岗位</p></div>
+              <div class="path-card"><b>新媒体内容策划</b><span class="match">87% 匹配</span><p>结合新媒体技能与商业思维，MCN 与企业品宣方向</p></div>
+              <div class="path-card"><b>市场管培生</b><span class="match">81% 匹配</span><p>快消/零售行业轮岗培养，管理思维直接迁移</p></div>
+              <div class="score-chip">生成行动清单 →</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="feature flip" style="margin-top:64px">
+      <div class="text reveal">
+        <h3>AI 智能面试助手<span class="tag">核心功能二</span></h3>
+        <ul>
+          <li>按行业自动生成高频面试题，覆盖自我介绍、岗位理解、情景追问</li>
+          <li>模拟 HR 实时提问、即时反馈，像真实面试一样有压迫感</li>
+          <li>简历与岗位 JD 语义匹配分析，帮你发现简历短板</li>
+          <li>支持面试过程录音与文字复盘，每次练习都有进步</li>
+        </ul>
+      </div>
+      <div class="phone-wrap reveal">
+        <div class="phone">
+          <div class="phone-screen">
+            <div class="phone-bar"><span>职宝AI · 模拟面试</span><span>⚡AI</span></div>
+            <div class="phone-body">
+              <div class="bubble ai">同学你好，请做个自我介绍，重点讲一个能体现你营销能力的经历。</div>
+              <div class="bubble me">我在校学生会外联部负责过校园歌手大赛的赞助招商，通过社群预热+线下摆摊，活动到场超 1200 人…</div>
+              <div class="bubble ai">能结合具体数据和渠道来回答，很好。追问：如果预算砍半，你会怎么调整？</div>
+              <div class="score-chip">答题后生成面试评分报告</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ Demo ============ -->
+<section id="demo">
+  <div class="wrap">
+    <span class="kicker">亲手试一试</span>
+    <h2>现在就体验一场 AI 模拟面试</h2>
+    <p class="lead">选择一个岗位，AI 面试官会提问、追问并给出评分报告。输入你的真实回答试试看。</p>
+
+    <div class="demo-box">
+      <div class="role-pick" id="rolePick">
+        <h3>选择面试岗位</h3>
+        <div class="role-chips">
+          <div class="role-chip" data-role="mkt" onclick="pickRole(this,'mkt')">市场营销管培生<small>3 轮提问 · 含压力追问</small></div>
+          <div class="role-chip" data-role="fin" onclick="pickRole(this,'fin')">金融客户经理<small>3 轮提问 · 含突发场景</small></div>
+          <div class="role-chip" data-role="hr" onclick="pickRole(this,'hr')">人力资源专员<small>3 轮提问 · 含复盘追问</small></div>
+        </div>
+        <div class="demo-hint" style="padding:12px 0 0">💡 提示：回答越具体（举例子、给数据、说渠道），评分越高。</div>
+      </div>
+
+      <div class="chat-area" id="chatArea">
+        <div class="chat-head">
+          <span class="avatar">AI</span>
+          <div><div id="chatTitle">AI 面试官</div><div class="sub" id="chatSub"></div></div>
+        </div>
+        <div class="chat-msgs" id="chatMsgs"></div>
+        <div class="demo-hint" id="demoHint">💡 回答越具体，评分越高。按 Enter 发送。</div>
+        <div class="chat-input">
+          <textarea id="userInput" placeholder="输入你的回答…" rows="1"></textarea>
+          <button id="sendBtn" onclick="sendAnswer()">发送</button>
+        </div>
+      </div>
+
+      <div class="report-area" id="reportArea"></div>
+    </div>
+    <p class="demo-disclaimer">演示环境说明：本页面面试官回复与评分为前端模拟逻辑；正式版本将接入大模型 API 实时生成（详见下方调研板块的选型分析）。</p>
+  </div>
+</section>
+
+<!-- ============ 商业模式 ============ -->
+<section>
+  <div class="wrap">
+    <span class="kicker">商业模式</span>
+    <h2>学生买得起的定价，让专业辅导不再奢侈</h2>
+    <p class="lead">基础功能永久免费，增值服务定价低于同类产品约 30%，贴合学生消费能力。</p>
+    <div class="price-grid">
+      <div class="price-card reveal">
+        <h3>基础版</h3>
+        <div class="price">0<small> 元 · 永久免费</small></div>
+        <p>职业测评、通用行业面试题库、简易职业路径规划</p>
+        <ul><li>职业测评</li><li>通用面试题库</li><li>简易路径规划</li></ul>
+      </div>
+      <div class="price-card hot reveal">
+        <div class="hot-tag">学生高频选择</div>
+        <h3>单次增值服务</h3>
+        <div class="price">11<small> 元 / 次</small></div>
+        <p>行业专属面试模拟、简历-JD 精准匹配、技能进阶路线图</p>
+        <ul><li>行业专属面试模拟</li><li>简历-JD 语义匹配</li><li>个性化技能路线图</li></ul>
+      </div>
+      <div class="price-card reveal">
+        <h3>年度会员</h3>
+        <div class="price">275<small> 元 / 年（折合 22.9 元/月）</small></div>
+        <p>12 个月会员 + 1 次一对一线上咨询名额</p>
+        <ul><li>全部增值功能</li><li>1 对 1 咨询名额</li><li>优先体验新功能</li></ul>
+      </div>
+    </div>
+    <div class="biz-note reveal">📈 补充变现：内置正规职业技能课程（四六级、计算机等）分销入口，成交佣金 5%-10%，不自主开发课程、不增加运营负担。</div>
+  </div>
+</section>
+
+<!-- ============ 调研 ============ -->
+<section id="research" style="background:#fff;border-top:1px solid var(--line);border-bottom:1px solid var(--line)">
+  <div class="wrap">
+    <span class="kicker">桌面调研</span>
+    <h2>为什么是职宝AI：用数据说话</h2>
+    <p class="lead">我们系统梳理了公开行业数据与主流竞品，找到属于学生团队的差异化机会。</p>
+    <div class="research-stats">
+      <div class="r-card reveal"><b>1222 万</b><p>2025 届高校毕业生规模，求职是千万级刚需</p><div class="src">来源：教育部公开数据（申报书引用）</div></div>
+      <div class="r-card reveal"><b>85%+</b><p>500 强及大型企业已全面采用「AI 初筛 + 视频面试」</p><div class="src">来源：北森研究院 2025 年调研</div></div>
+      <div class="r-card reveal"><b>18 款</b><p>小红书一篇测评横评的 AI 面试工具数量，赛道爆发但碎片化</p><div class="src">来源：小红书公开测评（2026）</div></div>
+      <div class="r-card reveal"><b>1860+ 所</b><p>北森生涯平台覆盖高校数——但依赖学校采购，学生被动使用</p><div class="src">来源：北森官方公开数据</div></div>
+    </div>
+
+    <div class="table-scroll reveal">
+      <table>
+        <tr><th>产品</th><th>职业规划</th><th>面试训练</th><th>规划+面试一体化</th><th>定价</th><th>目标人群</th></tr>
+        <tr><td>北森生涯平台</td><td>强（测评+图谱）</td><td>新增、较浅</td><td>部分</td><td>学校采购</td><td>采购校学生</td></tr>
+        <tr><td>智面星</td><td>无</td><td>强</td><td>否</td><td>29 元/次起</td><td>求职冲刺期学生</td></tr>
+        <tr><td>面试鸭·面多多</td><td>无</td><td>强（技术岗）</td><td>否</td><td>免费+增值</td><td>技术岗求职者</td></tr>
+        <tr><td>面霸 Mianba</td><td>无</td><td>强（技术岗）</td><td>否</td><td>付费</td><td>互联网岗位求职者</td></tr>
+        <tr class="zhibao"><td>职宝AI</td><td>强（AI 路径规划）</td><td>强（通用岗位）</td><td>✅ 是</td><td>基础免费 · 11 元/次</td><td>全体大学生</td></tr>
+      </table>
+    </div>
+
+    <ul class="pos-list">
+      <li class="reveal"><span class="n">1</span><span><b>一体化缺口</b>：现有产品要么重规划（重而被动）、要么重面试（窄而垂直），缺乏「从方向到能力」一条龙打通的轻量产品。</span></li>
+      <li class="reveal"><span class="n">2</span><span><b>价格带空缺</b>：智面星 29 元/次超出多数学生承受力；职宝AI 基础免费 + 11 元/次，符合学生支付意愿。</span></li>
+      <li class="reveal"><span class="n">3</span><span><b>覆盖人群空缺</b>：北森依赖学校采购，面霸聚焦大厂技术岗——非名校、非技术岗学生两头够不着，而他们恰恰最需要帮助。</span></li>
+    </ul>
+  </div>
+</section>
+
+<!-- ============ 团队 ============ -->
+<section id="team">
+  <div class="wrap">
+    <span class="kicker">关于我们</span>
+    <h2>拓界者团队</h2>
+    <p class="lead">新文科跨专业组合：商科思维 + AI 应用能力，无需深耕底层技术，专注把 AI 真正用起来。</p>
+    <div class="team-grid">
+      <div class="member reveal"><div class="avatar" style="background:linear-gradient(135deg,#5b4bd6,#8f7bff)">竺</div><h3>竺柯楠</h3><div class="college">工商管理学院 · 工商管理</div><span class="role">项目负责人 · 需求与产品</span></div>
+      <div class="member reveal"><div class="avatar" style="background:linear-gradient(135deg,#3f7df4,#4cc9f0)">刘</div><h3>刘昊庭</h3><div class="college">工商管理学院 · 工商管理</div><span class="role">AI 应用落地 · 大模型对接</span></div>
+      <div class="member reveal"><div class="avatar" style="background:linear-gradient(135deg,#f4639c,#f7a35c)">陈</div><h3>陈翌婕</h3><div class="college">金融学院 · 金融学</div><span class="role">用户运营 · 社群与反馈</span></div>
+      <div class="member reveal"><div class="avatar" style="background:linear-gradient(135deg,#2fb98a,#7ed957)">王</div><h3>王奕冰</h3><div class="college">金融学院 · 金融学</div><span class="role">财务负责人 · 成本与预算</span></div>
+      <div class="member reveal"><div class="avatar" style="background:linear-gradient(135deg,#8a63f4,#c86cf2)">刘</div><h3>刘宏涛</h3><div class="college">食品与生物工程学院 · 生物工程</div><span class="role">内容运营 · 新媒体推广</span></div>
+    </div>
+    <div class="teachers">
+      <div class="teacher reveal"><div class="avatar">李</div><div><h3>李元祯 · 指导教师</h3><p>讲师 · 工商管理学院（MBA学院）</p></div></div>
+      <div class="teacher reveal"><div class="avatar">王</div><div><h3>王宇佳 · 企业导师</h3><p>产品经理 · 大连国际人科技有限公司</p></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 时间线 ============ -->
+<section style="background:#fff;border-top:1px solid var(--line)">
+  <div class="wrap">
+    <span class="kicker">项目计划</span>
+    <h2>18 个月，四步走</h2>
+    <p class="lead">从调研到上线，按学生团队的学习与实践节奏稳步推进。</p>
+    <div class="tl">
+      <div class="tl-item">
+        <span class="phase">阶段一 · 调研规划期</span><span class="when">2026.04 - 2026.06</span>
+        <h3>想清楚：需求与方案</h3>
+        <p>桌面调研与竞品分析、需求调研报告、大模型接口测试与选型、团队分工与预算规划。</p>
+      </div>
+      <div class="tl-item now">
+        <span class="phase">阶段二 · 产品开发期</span><span class="when">2026.07 - 2027.03</span>
+        <h3>做出来：原型与开发</h3>
+        <p>产品原型与功能验证（本成果展示页）、小程序基础框架开发、AI 核心功能接入、新媒体矩阵启动。</p>
+      </div>
+      <div class="tl-item">
+        <span class="phase">阶段三 · 测试运营期</span><span class="when">2027.04 - 2027.07</span>
+        <h3>用起来：上线与增长</h3>
+        <p>微信小程序正式上线，免费+增值模式运营，目标用户 3000 人，完成 2 次功能迭代。</p>
+      </div>
+      <div class="tl-item">
+        <span class="phase">阶段四 · 稳定运营期</span><span class="when">2027.08 - 2027.10</span>
+        <h3>沉下来：复盘与结题</h3>
+        <p>用户规模稳定 5000+，财务核算与 ROI 分析，提交创业训练成果报告。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="vision">AI 赋能，让每一位大学生都能高效找到理想工作</div>
+  <p>职宝AI — 基于人工智能的大学生职业规划与面试助手平台</p>
+  <p class="org">浙江工商大学大学生创新创业训练计划项目（创业训练类） · 团队：拓界者<br>© 2026 职宝AI 项目组 · 本页为项目成果展示</p>
+</footer>
+
+<script>
+/* ==================== 面试 Demo 引擎（前端模拟） ==================== */
+const SCRIPTS = {
+  mkt: {
+    name: "市场营销管培生",
+    sub: "模拟面试 · 3 轮提问",
+    qs: [
+      {
+        q: "同学你好，欢迎参加职宝AI模拟面试。先请你做个自我介绍，重点讲一个能体现你营销能力的经历。",
+        kw: ["营销","推广","策划","活动","文案","新媒体","运营","校园","销售","拉新","增长","抖音","小红书","公众号","数据","转化","流量","海报","社群","赞助"],
+        fbHi: "能结合具体经历展开，不错。如果再加一个数据结果（比如参与人数、转化率）会更有说服力。",
+        fbLo: "收到。建议下次具体讲一件做过的事：做了什么、用了什么渠道、结果如何，越具体越有记忆点。"
+      },
+      {
+        q: "如果你来负责我们新产品在校园市场的推广，你会怎么设计方案？",
+        kw: ["目标","人群","渠道","线上","线下","社群","地推","摆摊","海报","活动","预算","转化","裂变","口碑","数据","复盘","抖音","小红书","社团","食堂","宿舍","预热","宣传"],
+        fbHi: "方案有结构、有渠道组合，很好。注意补充如何衡量效果——没有复盘数据的推广是不完整的。",
+        fbLo: "方向可以，但比较笼统。试着按「目标人群—渠道选择—预算分配—效果衡量」的结构展开，会专业很多。"
+      },
+      {
+        q: "方案很好。但如果预算突然砍掉一半，你最先砍哪部分？为什么？",
+        kw: ["预算","优先","核心","成本","效果","转化","数据","免费","渠道","聚焦","裂变","口碑","资源","砍","集中","重点"],
+        fbHi: "有优先级意识，能围绕核心目标做取舍，这是面试官想听到的答案。",
+        fbLo: "压力题的关键是「取舍逻辑」：先保什么、为什么保它，而不是笼统说都省一点。"
+      }
+    ]
+  },
+  fin: {
+    name: "金融客户经理",
+    sub: "模拟面试 · 3 轮提问",
+    qs: [
+      {
+        q: "你好，请做一下自我介绍，重点讲一个能体现你沟通或服务能力的经历。",
+        kw: ["沟通","服务","客户","耐心","讲解","帮助","社团","志愿","兼职","实习","协调","团队","倾听","需求","解决","接待"],
+        fbHi: "经历选得不错，能体现服务意识。试着用「STAR」结构：情境-任务-行动-结果，表达会更清晰。",
+        fbLo: "收到。面试官更想听到具体的「人」的故事：你面对谁、怎么沟通、解决了什么问题。"
+      },
+      {
+        q: "一位老年客户觉得你推荐的理财产品收益太低，还质疑你的专业性，你会怎么沟通？",
+        kw: ["倾听","风险","稳健","收益","需求","解释","耐心","沟通","保障","案例","比较","建议","尊重","换位","分析","组合","养老","安全"],
+        fbHi: "能站在客户角度换位思考，先倾听再解释，这是客户经理的核心素养。",
+        fbLo: "面对质疑，第一步永远是「先处理情绪，再处理事情」——先让客户感到被倾听，再谈产品。"
+      },
+      {
+        q: "如果这位客户情绪激动，在网点大堂当众投诉你，你第一时间会怎么做？",
+        kw: ["冷静","道歉","安抚","私密","休息","倾听","解决","领导","情绪","隔离","记录","反馈","态度","单独"],
+        fbHi: "处理顺序很专业：先隔离情绪、再解决问题，还能想到记录与反馈，很好。",
+        fbLo: "记住三个动作：先道歉安抚、再引导到私密空间、最后倾听记录并给出解决时间。"
+      }
+    ]
+  },
+  hr: {
+    name: "人力资源专员",
+    sub: "模拟面试 · 3 轮提问",
+    qs: [
+      {
+        q: "你好，请做一下自我介绍，重点讲一个能体现你组织协调能力的经历。",
+        kw: ["组织","协调","活动","社团","班级","策划","统筹","安排","分工","团队","沟通","招募","会议","主持","志愿","执行"],
+        fbHi: "事例选得好，能体现统筹能力。补充一个数字（人数、场次）会让可信度翻倍。",
+        fbLo: "可以更聚焦：选一件你「主导」而非「参与」的事，讲清楚你协调了谁、推进了什么。"
+      },
+      {
+        q: "如果由你来设计一场校园招聘宣讲会，你会重点考虑哪些环节？",
+        kw: ["宣传","渠道","海报","社群","场地","时间","嘉宾","互动","简历","流程","签到","反馈","直播","奖品","提问","复盘","报名","预热"],
+        fbHi: "覆盖了「宣传-现场-转化-复盘」全链路，思考比较完整。",
+        fbLo: "宣讲会不只是流程：想想「学生为什么来、来了怎么留、怎么促成投递」这三件事。"
+      },
+      {
+        q: "宣讲会后你发现到场率只有报名的一半，下一场你会怎么改进？",
+        kw: ["提醒","短信","社群","激励","奖品","时间","场地","线上","直播","报名","问卷","反馈","追踪","预热","确认"],
+        fbHi: "能从「提醒-激励-渠道」多角度找原因，数据驱动的复盘意识很好。",
+        fbLo: "先拆解原因：是忘了、没动力、还是临时冲突？不同原因对应不同解法，试着分层回答。"
+      }
+    ]
+  }
+};
+
+let state = null; // {role, qi, answers, scores, locked}
+
+function pickRole(el, role) {
+  document.querySelectorAll(".role-chip").forEach(c => c.classList.remove("on"));
+  el.classList.add("on");
+  startInterview(role);
+}
+
+function startInterview(role) {
+  state = { role, qi: 0, answers: [], scores: [], locked: false };
+  const s = SCRIPTS[role];
+  document.getElementById("rolePick").style.display = "none";
+  const chat = document.getElementById("chatArea");
+  chat.style.display = "flex";
+  document.getElementById("reportArea").style.display = "none";
+  document.getElementById("chatTitle").textContent = "AI 面试官 · " + s.name;
+  document.getElementById("chatSub").textContent = s.sub;
+  const msgs = document.getElementById("chatMsgs");
+  msgs.innerHTML = "";
+  document.getElementById("userInput").value = "";
+  document.getElementById("sendBtn").disabled = true;
+  aiSay(s.qs[0].q, () => { document.getElementById("sendBtn").disabled = false; });
+}
+
+function addMsg(who, html) {
+  const box = document.getElementById("chatMsgs");
+  const div = document.createElement("div");
+  div.className = "bubble " + (who === "ai" ? "ai" : "me");
+  if (who === "ai") div.innerHTML = html;
+  else div.textContent = html;
+  box.appendChild(div);
+  box.scrollTop = box.scrollHeight;
+  return div;
+}
+
+function aiSay(text, done) {
+  const bubble = addMsg("ai", '<span class="typing"><i></i><i></i><i></i></span>');
+  let i = 0;
+  const tick = () => {
+    i += 2;
+    bubble.innerHTML = escapeHtml(text.slice(0, i));
+    const box = document.getElementById("chatMsgs");
+    box.scrollTop = box.scrollHeight;
+    if (i < text.length) setTimeout(tick, 18);
+    else if (done) setTimeout(done, 250);
+  };
+  setTimeout(tick, 500);
+}
+
+function escapeHtml(s) {
+  return s.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
+}
+
+function scoreAnswer(ans, kw) {
+  const a = ans.trim();
+  const len = a.length;
+  const hits = kw.filter(k => a.includes(k)).length;
+  const logic = Math.min(95, 62 + Math.min(len / 3, 22) + (hits ? 6 : 0));
+  const match = Math.min(95, 55 + hits * 9 + Math.min(len / 8, 10));
+  const present = Math.min(95, 60 + Math.min(len / 4, 20) + (hits > 1 ? 8 : 0) + ((a.length % 7) % 3) * 2);
+  return { logic: Math.round(logic), match: Math.round(match), present: Math.round(present) };
+}
+
+function sendAnswer() {
+  if (!state || state.locked) return;
+  const input = document.getElementById("userInput");
+  const ans = input.value.trim();
+  if (!ans) return;
+  const s = SCRIPTS[state.role];
+  const q = s.qs[state.qi];
+  input.value = "";
+  document.getElementById("sendBtn").disabled = true;
+  state.locked = true;
+  addMsg("me", ans);
+  const sc = scoreAnswer(ans, q.kw);
+  state.scores.push(sc);
+  state.answers.push(ans);
+
+  const kwHits = q.kw.filter(k => ans.includes(k)).length;
+  const fb = kwHits >= 2 && ans.length >= 20 ? q.fbHi : q.fbLo;
+
+  setTimeout(() => {
+    state.qi++;
+    if (state.qi < s.qs.length) {
+      aiSay(fb + "<br><br>" + s.qs[state.qi].q, () => { state.locked = false; document.getElementById("sendBtn").disabled = false; });
+    } else {
+      aiSay(fb + "<br><br>今天的面试就到这里。正在为你生成评分报告…", showReport);
+    }
+  }, 600);
+}
+
+function showReport() {
+  const avg = arr => arr.reduce((a,b) => a+b, 0) / arr.length;
+  const logic = Math.round(avg(state.scores.map(s => s.logic)));
+  const match = Math.round(avg(state.scores.map(s => s.match)));
+  const present = Math.round(avg(state.scores.map(s => s.present)));
+  const overall = Math.round((logic + match + present) / 3);
+  const s = SCRIPTS[state.role];
+
+  let suggestions = [];
+  if (logic < 75) suggestions.push("<b>表达结构：</b>尝试用「结论先行 + 具体事例 + 数据结果」的三段式回答，逻辑会更清晰。");
+  if (match < 75) suggestions.push("<b>岗位匹配：</b>多使用岗位相关的关键词（如" + s.qs[0].kw.slice(0,4).join("、") + "等），让面试官快速抓住你的匹配点。");
+  if (present < 75) suggestions.push("<b>临场状态：</b>回答再充实一些，多用数据与细节替代空泛描述，状态会更自信。");
+  if (suggestions.length === 0) suggestions.push("<b>表现优秀：</b>三个维度都在良好线以上。继续保持，试着挑战更难的压力题。");
+  suggestions.push("<b>继续提升：</b>正式版支持按岗位生成专属题库、录音复盘，重复练习效果更好。");
+
+  const html = `
+    <h3>📊 面试评分报告 — ${escapeHtml(s.name)}</h3>
+    <div class="report-note">综合评分 <b style="font-size:22px;color:#5b4bd6">${overall}</b> / 100 · 基于你的 ${s.qs.length} 轮回答生成</div>
+    ${metricHtml("表达逻辑", logic)}
+    ${metricHtml("岗位匹配", match)}
+    ${metricHtml("临场状态", present)}
+    <div class="suggest"><b>改进建议</b><ul>${suggestions.map(t => "<li>" + t + "</li>").join("")}</ul></div>
+    <div class="demo-actions">
+      <button class="btn btn-primary" onclick="resetDemo()">再来一次</button>
+      <button class="btn btn-ghost" style="background:#f0edff;color:#5b4bd6;border:1px solid #e2dcff" onclick="resetDemo()">换个岗位</button>
+    </div>`;
+  const report = document.getElementById("reportArea");
+  report.innerHTML = html;
+  report.style.display = "block";
+  document.getElementById("chatArea").style.display = "none";
+  setTimeout(() => {
+    report.querySelectorAll(".mfill").forEach(el => { el.style.width = el.dataset.w + "%"; });
+  }, 100);
+  document.getElementById("demoHint").textContent = "💡 回答越具体，评分越高。按 Enter 发送。";
+}
+
+function metricHtml(name, score) {
+  return `<div class="metric"><div class="mhead"><span>${name}</span><span style="color:#5b4bd6">${score} 分</span></div>
+    <div class="mbar"><div class="mfill" data-w="${score}"></div></div></div>`;
+}
+
+function resetDemo() {
+  document.getElementById("reportArea").style.display = "none";
+  document.getElementById("rolePick").style.display = "block";
+  document.getElementById("chatArea").style.display = "none";
+  document.querySelectorAll(".role-chip").forEach(c => c.classList.remove("on"));
+  state = null;
+}
+
+document.getElementById("userInput").addEventListener("keydown", (e) => {
+  if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); sendAnswer(); }
+});
+
+/* ==================== 滚动显现 ==================== */
+const io = new IntersectionObserver((entries) => {
+  entries.forEach(en => { if (en.isIntersecting) { en.target.classList.add("visible"); io.unobserve(en.target); } });
+}, { threshold: 0.12 });
+document.querySelectorAll(".reveal").forEach(el => io.observe(el));
+</script>
+</body>
+</html>
